@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 430">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#aba4e8"/><stop offset=".56" stop-color="#ffb7ba"/><stop offset="1" stop-color="#ffe29d"/></linearGradient>
+<pattern id="floor" width="140" height="46" patternUnits="userSpaceOnUse"><path d="M0 0H140M0 23H140M40 0V23M110 23V46" stroke="#d58b66" fill="none"/></pattern>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#ffdeb6"/></pattern>
+<clipPath id="arch"><path d="M27 203V108a74 74 0 0 1 148 0v95Z"/></clipPath>
+<g id="plant" stroke="#476250" stroke-width="2"><path d="M0 0Q-38-68-9-85Q12-66 0 0Q9-62 39-56Q42-25 0 0Q-58-18-46-51Q-19-53 0 0" fill="#75a677"/><path d="M0 0Q-4-42 18-39Q31-19 0 0Q-39 3-36-23Q-19-30 0 0" fill="#aac871"/><path d="M-25-7H25L19 30Q0 37-19 30Z" fill="#fff0cf" stroke="#985748"/><path d="M-20 6H20" stroke="#ef9472" stroke-width="6"/></g>
+<g id="star" fill="#fffacb"><path d="M0-10Q1 0 8 0Q1 1 0 10Q-1 1-8 0Q-1 0 0-10"/></g>
+</defs>
+<path fill="#ffc79e" d="M0 0H400V430H0z"/><path fill="url(#dots)" d="M0 0H400V260H0z"/>
+<path fill="#edaa79" d="M0 260H400V430H0z"/><path fill="url(#floor)" d="M0 260H400V430H0z"/>
+<path stroke="#ffebbf" stroke-width="13" d="M0 257H400"/>
+<g clip-path="url(#arch)">
+<path fill="url(#sky)" d="M0 0H200V210H0z"/><circle cx="69" cy="112" r="24" fill="#fff4ad"/>
+<path fill="#ffe5db" d="M101 97q4-11 18-9q16-26 30 0q12-3 17 9ZM20 128q8-15 21-10q14-14 24 10Z"/>
+<path fill="#c18ca9" d="M20 205V157H53V173H86V139H116V165H142V120H185V205"/>
+<path stroke="#ffdc99" stroke-width="16" stroke-dasharray="5 5" d="M31 174H50M90 156H113M148 140H173"/>
+<path stroke="#fff4d5" stroke-width="6" d="M101 20V210M0 114H190"/>
+</g>
+<g stroke="#945241" stroke-width="2" stroke-linejoin="round">
+<path d="M27 203V108a74 74 0 0 1 148 0v95" fill="none" stroke="#fff3d4" stroke-width="10"/>
+<rect x="12" y="200" width="178" height="10" rx="4" fill="#fff2cc"/>
+<path d="M15 210H185L400 344V430H233Z" fill="#fff3a6" opacity=".34" stroke="none"/>
+<rect x="216" y="106" width="167" height="10" rx="3" fill="#c58054"/>
+<rect x="268" y="34" width="61" height="72" fill="#fff4dd"/>
+<path d="M278 44H319V96H278Z" fill="#ffa492" stroke="none"/><circle cx="298" cy="63" r="12" fill="#ffde70" stroke="none"/>
+<path fill="#bd637c" stroke="none" d="M278 96V70Q300 92 319 65V96"/>
+<path stroke="#ae6680" stroke-width="10" d="M232 105V68"/><path stroke="#619f94" stroke-width="12" d="M244 105V57"/><path stroke="#fff3be" stroke-width="9" d="M261 104L254 69"/>
+<use href="#plant" transform="translate(354 90) scale(.5)"/>
+<use href="#plant" transform="translate(61 186) scale(.42)"/>
+<ellipse cx="300" cy="282" rx="126" ry="14" fill="#c67960" stroke="none"/>
+<path stroke-width="10" d="M207 260V288M376 260V288"/>
+<rect x="190" y="155" width="211" height="110" rx="29" fill="#ec7877"/>
+<rect x="197" y="162" width="97" height="74" rx="20" fill="#ff9890"/><rect x="294" y="162" width="99" height="74" rx="20" fill="#ff9890"/>
+<rect x="218" y="182" width="50" height="49" rx="10" transform="rotate(-14 243 206)" fill="#ffe295"/>
+<rect x="322" y="180" width="50" height="49" rx="10" transform="rotate(14 347 206)" fill="#fff0cf"/>
+<path fill="#ee7b78" stroke="none" d="M346 218Q322 193 348 201Q374 196 346 218"/>
+<rect x="181" y="232" width="230" height="44" rx="14" fill="#e87373"/>
+<rect x="196" y="224" width="195" height="26" rx="12" fill="#ffafa0"/>
+<rect x="172" y="211" width="39" height="61" rx="17" fill="#ff9387"/><rect x="377" y="211" width="39" height="61" rx="17" fill="#ff9387"/>
+<use href="#plant" transform="translate(43 269) scale(1.12)"/>
+<ellipse cx="202" cy="355" rx="169" ry="54" fill="#fff0cb" stroke="#be745f"/>
+<ellipse cx="202" cy="355" rx="157" ry="47" fill="#ffdec2" stroke="#ed997f" stroke-width="5" stroke-dasharray="7 4"/>
+<ellipse cx="202" cy="355" rx="142" ry="39" fill="#fff0cb" stroke="#ed997f"/>
+</g>
+<use href="#star" x="133" y="65"/><use href="#star" x="50" y="89"/><use href="#star" x="306" y="131"/><use href="#star" x="125" y="254"/>
+</svg>
