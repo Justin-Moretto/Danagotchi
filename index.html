@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Danagotchi</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <main>
 <header><h1>Danagotchi</h1><button id="gift" aria-label="Open birthday present">🎁</button></header>
 <section>
@@ -13,33 +13,38 @@
 <article aria-label="Dana’s apartment">
 <div id="bubble" role="status">Coffee would be cute.</div>
 <button id="dana" aria-label="Say hi to Dana">
-<svg viewBox="0 0 140 198" fill="#ffcea8" stroke="#562f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg viewBox="0 0 140 198" fill="#f4b692" stroke="#562f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 <ellipse cx="70" cy="188" rx="45" ry="7" fill="#ac624850" stroke="none"/>
+<defs><pattern id="shirt" patternUnits="userSpaceOnUse" width="12" height="9"><rect width="12" height="9" stroke="none" fill="#952837"/><path d="M0 2H12" stroke="#ffead9" stroke-width="1.6"/></pattern></defs>
 <g id="body">
-<g fill="#583738">
-<path d="M20 71C15-4 126-4 120 74Q119 108 132 125Q123 144 72 132Q12 145 9 122Q22 104 20 71"/>
-<ellipse cx="87" cy="24" rx="30" ry="21"/>
-</g>
 <path d="M61 30Q81 14 106 32" stroke="#ff969d" stroke-width="8"/>
 <g fill="#839bc6">
 <path class="leg" d="M41 141H70L66 181H40Z"/><path class="leg" d="M70 141H99L100 181H74Z"/>
 </g>
 <g fill="#fff6dd"><rect class="leg" x="33" y="174" width="33" height="14" rx="7"/><rect class="leg" x="74" y="174" width="33" height="14" rx="7"/></g>
 <circle cx="27" cy="144" r="8"/><circle cx="113" cy="144" r="8"/>
-<path fill="#ff839d" d="M48 99Q27 104 17 135L35 144L41 130L37 151Q70 158 103 151L99 130L105 144L123 135Q113 104 92 99Z"/>
-<path fill="#fff4dc" stroke="none" d="M70 140C40 120 66 115 70 125C76 114 98 121 70 140"/>
+<path fill="url(#shirt)" d="M48 99Q27 104 17 135L35 144L41 130L37 151Q70 158 103 151L99 130L105 144L123 135Q113 104 92 99Z"/>
 <g id="head">
-<circle cx="27" cy="82" r="10"/><circle cx="113" cy="82" r="10"/>
-<path d="M25 73Q25 30 70 30Q115 30 115 73Q120 112 70 112Q20 112 25 73"/>
-<path fill="#583738" d="M20 78Q9 22 62 21Q120 13 121 77Q99 78 80 45Q66 67 20 78"/>
-<path stroke="#88534a" stroke-width="5" fill="none" d="M33 56Q42 37 59 36M92 38L100 49"/>
-<path stroke="#ff9696" stroke-width="8" d="M36 91H45M95 91H104"/>
-<g id="eyes" fill="#482b31"><ellipse cx="49" cy="80" rx="4" ry="6"/><ellipse cx="91" cy="80" rx="4" ry="6"/></g>
-<path d="M64 92Q70 99 76 92" fill="none"/>
+<path fill="#302129" d="M70 10C37 1 13 31 14 73Q14 101 6 132Q21 148 38 139Q42 121 40 89H100Q94 124 104 142Q122 147 135 132Q126 100 126 64C125 23 98 1 70 10Z"/>
+<path fill="#f4b692" d="M70 25Q38 28 31 61Q27 88 44 103Q70 125 96 103Q112 90 109 61Q102 28 70 25Z"/>
+<path fill="none" stroke="#533538" d="M37 60Q44 54 56 59M84 59Q96 54 103 60"/>
+<path stroke="#ef8e80" stroke-width="7" d="M39 87h7M94 87h7"/>
+<g id="eyes" fill="#382327"><ellipse cx="49" cy="74" rx="4" ry="6"/><ellipse cx="91" cy="74" rx="4" ry="6"/>
+<path stroke="white" d="M48 71h.2M90 71h.2"/></g>
+<path fill="none" stroke="#c37765" stroke-width="2" d="M70 78l-3 7 5 1"/>
+<path d="M61 95Q70 101 79 95" fill="none" stroke="#9d4850"/>
+<g fill="#fff" fill-opacity=".08" stroke="#976034" stroke-width="2.7">
+<rect x="27" y="61" width="39" height="30" rx="14"/><rect x="74" y="61" width="39" height="30" rx="14"/>
+<path d="M66 71Q70 68 74 71M27 70l-6-2M113 70l6-2"/>
+<path stroke="#ffe4a2" stroke-width="1.6" d="M28 73Q29 59 54 62M75 73Q76 59 101 62"/>
+<path stroke="#fff" stroke-width="2" d="M34 73l5-6M81 73l5-6"/>
+</g>
+<path stroke="#51333a" stroke-width="4" fill="none" d="M62 17Q27 19 23 56M78 17Q109 20 115 52M19 96Q21 113 15 129M117 93Q114 110 122 132"/>
+<path stroke="#ab715b" stroke-width="1.4" d="M70 12V24"/>
 </g>
 <g id="cup" fill="#fff6db">
 <circle cx="90" cy="125" r="9"/><path d="M51 114H89Q90 143 70 143Q50 143 51 114"/><ellipse cx="70" cy="114" rx="19" ry="5" fill="#985534"/>
-<circle cx="51" cy="127" r="8" fill="#ffcea8"/><circle cx="92" cy="127" r="8" fill="#ffcea8"/>
+<circle cx="51" cy="127" r="8" fill="#f4b692"/><circle cx="92" cy="127" r="8" fill="#f4b692"/>
 </g>
 </g></svg></button>
 </article>

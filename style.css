@@ -16,10 +16,10 @@ label:last-child progress{--fill:#87ccaa}
 progress::-webkit-progress-bar{background:transparent}
 progress::-webkit-progress-value{background:var(--fill);transition:width .3s}
 progress::-moz-progress-bar{background:var(--fill)}
-article{position:relative;aspect-ratio:400/430;background:center/cover url(room.svg);overflow:hidden}
-#bubble{position:absolute;top:25%;left:50%;transform:translateX(-50%);background:#fffdf6;border:2px solid;border-radius:18px;padding:10px 15px;white-space:nowrap;font-size:clamp(14px,4vw,19px)}
+article{position:relative;aspect-ratio:400/430;background:center/cover url(room.svg?v=2);overflow:hidden}
+#bubble{position:absolute;top:8%;left:50%;transform:translateX(-50%);background:#fffdf6;border:2px solid;border-radius:18px;padding:10px 15px;white-space:nowrap;font-size:clamp(14px,4vw,19px)}
 #bubble:after{content:'';position:absolute;bottom:-8px;left:48%;width:12px;height:12px;rotate:45deg;background:inherit;border:solid;border-width:0 2px 2px 0}
-#dana{position:absolute;bottom:13%;left:50%;width:32%;transform:translateX(-50%);background:none;border:none;padding:0;box-shadow:none;transition:left 2s linear}
+#dana{position:absolute;bottom:9%;left:50%;width:32%;transform:translateX(-50%);background:none;border:none;padding:0;box-shadow:none;transition:left 2s linear}
 svg{display:block;overflow:visible}
 #body,#head,#eyes,.leg,#cup{transform-origin:center;transform-box:fill-box}
 #body{animation:bob 1.6s ease-in-out infinite alternate}
