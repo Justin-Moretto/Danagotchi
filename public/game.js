@@ -1,3 +1,4 @@
+let blushTimer
 const dana = document.querySelector('#dana')
 const bubble = document.querySelector('#bubble')
 let bubbleTimer
@@ -31,7 +32,11 @@ function update(index = -1) {
     return bars[i].value
   })
   try { localStorage.dana1 = JSON.stringify(state) } catch {}
-  document.body.classList.toggle("rosy", Math.round(state.values[1]) === 100)
+  if (index === 1 && state.values[1] === 100) {
+    clearTimeout(blushTimer)
+    document.body.classList.add("rosy")
+    blushTimer = setTimeout(()=>document.body.classList.remove("rosy"),2000)
+  }
   const sleeping = !busy && state.values[0] <= 20 && state.values[2] <= 20
   dana.toggleAttribute("data-sleeping", sleeping)
   if (sleeping) {
@@ -51,7 +56,7 @@ function update(index = -1) {
     }
   }
 }
-function react(animation, line, index) {
+function react(animation, line, index, duration = 3000) {
   stopMusic()
   clearTimeout(petTimer)
   bella.className = ""
@@ -71,11 +76,11 @@ function react(animation, line, index) {
     busy = false
     dana.className = ''
     update()
-  }, 3000)
+  }, duration)
 }
 const moves = ['sip','dance','nap']
 const lines = ['Oh, I’m a person again.', 'This is my song! ♫', 'Zzz…']
-dana.onclick = () => react('dance','Hey, you! ♥',1)
+dana.onclick = () => react('dance','Hey, you! ♥',1,500)
 setInterval(() => {
   if (busy || dana.hasAttribute("data-sleeping") || document.querySelector("dialog[open]") || document.hidden) return
   dana.className = 'walk'

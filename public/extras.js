@@ -108,8 +108,10 @@ function equip(){
     state[id]=choice
     dana.dataset[id] = mirror.dataset[id] = choice.split(' ')[0].toLowerCase()
     document.querySelectorAll('#'+id+' button').forEach(b=>{
-      b.setAttribute('aria-pressed',b.textContent===choice)
-      b.classList.toggle('locked',!available(b.textContent))
+      const locked = !available(b.value)
+      b.textContent = locked ? "????" : b.value
+      b.setAttribute("aria-pressed",b.value===choice)
+      b.classList.toggle("locked",locked)
     })
   }
   bella.hidden = state.pet!=='Bella'
@@ -118,7 +120,7 @@ function equip(){
 for(const [id,choices] of Object.entries(options)){
   for(const choice of choices){
     const b = document.createElement('button')
-    b.textContent = choice
+    b.value = choice
     b.onclick = ()=>{
       if(!available(choice)){
         hint.textContent=hints[choice]
