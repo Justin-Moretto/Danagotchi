@@ -89,9 +89,16 @@ const available = item => !hints[item] || state.earned.includes(item)
 const hint = $('#hint')
 const reward = $('#reward')
 let rewardTimer
+let pulseTimer
 function earn(item){
   if(available(item)) return
   state.earned.push(item)
+  if (state.earned.length <= 2 && !unlocks.open) {
+    const button = $("#closet")
+    button.classList.add("highlight")
+    clearTimeout(pulseTimer)
+    pulseTimer = setTimeout(()=>button.classList.remove("highlight"), 6000)
+  }
   equip()
   const notice = item+' unlocked!'
   const popup = unlocks.open ? $("#menuReward") : reward
@@ -137,6 +144,8 @@ for(const [id,choices] of Object.entries(options)){
   }
 }
 $('#closet').onclick = ()=>{
+  clearTimeout(pulseTimer)
+  $("#closet").classList.remove("highlight")
   hint.textContent=state.earned.length<6?'Tap a lock for a hint.':''
   unlocks.showModal()
 }

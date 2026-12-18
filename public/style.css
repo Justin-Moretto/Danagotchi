@@ -125,3 +125,11 @@ nav button.cooling::after{
 @media(max-height:700px){#unlocks #mirror svg{height:75px}#hint{margin:4px 0}#done{margin-top:9px}}
 #menuReward{top:14px;font-size:16px;box-shadow:0 3px #593442}
 #page{margin-bottom:14px}
+#closet.highlight{
+  background:#fff1ae;
+  box-shadow:0 4px #593442,0 0 0 4px #ee537b;
+  animation:unlockPulse 1.2s ease-in-out infinite;
+}
+@keyframes unlockPulse{
+  50%{box-shadow:0 4px #593442,0 0 0 7px #ee537b33}
+}
