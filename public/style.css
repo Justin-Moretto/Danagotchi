@@ -101,3 +101,9 @@ fieldset button{margin:4px;padding:7px;background:white;font-size:15px}
 @keyframes nuzzle{to{translate:0 -3px;rotate:9deg}}
 body.rosy .cheeks{stroke:#ff557b;stroke-width:10;translate:0 5px}
 #dana[data-sleeping] #body{animation-duration:2.5s}
+nav button{position:relative;overflow:hidden}
+nav button.cooling{opacity:1}
+nav button.cooling::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:conic-gradient(transparent var(--sweep),rgba(59,59,59,.45) 0);
+}

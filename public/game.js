@@ -55,10 +55,6 @@ function react(animation, line, index) {
 }
 const moves = ['sip','dance','nap']
 const lines = ['Oh, I’m a person again.', 'This is my song! ♫', 'Zzz…']
-document.querySelectorAll('nav button').forEach((button,i) => {
-  button.onclick = () => react(moves[i], i === 0 && state.values[0] > 90 ?
-    'I can hear colors.' : lines[i], i)
-})
 dana.onclick = () => react('dance','Hey, you! ♥',1)
 setInterval(() => {
   if (busy || dana.hasAttribute("data-sleeping") || document.querySelector("dialog[open]") || document.hidden) return

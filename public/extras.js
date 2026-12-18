@@ -110,25 +110,34 @@ bella.onclick = ()=>{
   },750)
 }
 
-let playing, clips = [], track = 0
+const actions = [...document.querySelectorAll('nav button')]
+const dance = actions[1]
+let playing, clips = [], previous
 function stopMusic(){
   if(playing) playing.pause()
   playing = null
 }
-fetch('/api/music',{headers}).then(r=>r.ok?r.json():[]).then(async files=>{
-  for(const file of files){
+
+dance.disabled = true
+async function loadMusic(){
+  const res = await fetch('/api/music',{headers})
+  if(!res.ok) return
+  const files = await res.json()
+  await Promise.allSettled(files.map(async file=>{
     const r = await fetch('/music/'+file,{headers})
     if(r.ok) clips.push(URL.createObjectURL(await r.blob()))
-  }
-}).catch(()=>{})
-const dance = $('nav button:nth-child(2)')
-dance.onclick = ()=>{
+  }))
+}
+loadMusic().catch(()=>{}).finally(()=>{dance.disabled=false})
+
+function playDance(){
   react('dance',lines[1],1)
   if(!clips.length) return
-  const audio = playing = new Audio(clips[track++ % clips.length])
-  audio.play().catch(()=>{})
   clearTimeout(timer)
-  const finish = ()=>{
+  const choices = clips.length>1 ? clips.filter(url=>url!==previous) : clips
+  previous = choices[Math.floor(Math.random()*choices.length)]
+  const audio = playing = new Audio(previous)
+  function finish(){
     if(playing!==audio) return
     stopMusic()
     busy=false
@@ -136,5 +145,32 @@ dance.onclick = ()=>{
     update()
   }
   audio.onended=finish
-  timer=setTimeout(finish,10000)
+  audio.onerror=finish
+  audio.play().catch(finish)
 }
+
+function cooldown(button, duration){
+  const start = performance.now()
+  button.disabled = true
+  button.classList.add('cooling')
+  function sweep(){
+    const elapsed = performance.now()-start
+    if(elapsed>=duration){
+      button.disabled=false
+      button.classList.remove('cooling')
+      button.style.removeProperty('--sweep')
+      return
+    }
+    button.style.setProperty('--sweep',elapsed/duration+'turn')
+    requestAnimationFrame(sweep)
+  }
+  sweep()
+}
+actions.forEach((button,i)=>{
+  button.onclick = ()=>{
+    if(button.disabled) return
+    cooldown(button,[2000,10000,5000][i])
+    if(i===1) return playDance()
+    react(moves[i],i===0 && state.values[0]>90?'I can hear colors.':lines[i],i)
+  }
+})

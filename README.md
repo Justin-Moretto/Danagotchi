@@ -12,6 +12,6 @@ Back up the database before deleting the disk. Preview and production databases 
 
 ## Music
 
-Place short MP3 clips you have permission to share in DATA_DIR (default data/), for example dance-1.mp3 and dance-2.mp3. Upload to the persistent disk via service SSH/SCP when hosted. Restart the server. Files preload and cycle on Dance, stopping after ten seconds or another action. Keep clips small. No recordings are included.
+Place short MP3 clips you have permission to share in DATA_DIR (default data/), for example dance-1.mp3 and dance-2.mp3. Upload to the persistent disk via service SSH/SCP when hosted. Restart the server. Dance picks a random preloaded clip without immediate repeats. Playback lasts until the clip ends or another action interrupts it. Cooldowns start on tap (Coffee 2s, Dance 10s, Nap 5s). Keep clips small. No recordings are included.
 
 Edit public/room.svg for scenery, public/index.html for the characters, public/game.js for care and public/extras.js for the card, wardrobe, dog and music.
