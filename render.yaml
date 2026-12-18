@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: danagotchi
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: CARD_KEY
+        generateValue: true
+    disk:
+      name: birthday
+      mountPath: /var/data
+      sizeGB: 1

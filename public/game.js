@@ -23,6 +23,9 @@ function update(index = -1) {
   }
 }
 function react(animation, line, index) {
+  stopMusic()
+  clearTimeout(petTimer)
+  bella.className = ""
   clearTimeout(timer)
   clearTimeout(stopWalk)
   busy = true
@@ -44,10 +47,8 @@ document.querySelectorAll('nav button').forEach((button,i) => {
     'I can hear colors.' : lines[i], i)
 })
 dana.onclick = () => react('dance','Hey, you! ♥',1)
-document.querySelector('#gift').onclick = () => card.showModal()
-card.onclose = () => react('dance','Birthday wishes! ✨',1)
 setInterval(() => {
-  if (busy || card.open || document.hidden) return
+  if (busy || document.querySelector("dialog[open]") || document.hidden) return
   dana.className = 'walk'
   dana.style.left = [28,68,50,72,32,50][position++ % 6] + '%'
   stopWalk = setTimeout(() => dana.className = '',2000)
