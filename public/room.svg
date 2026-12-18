@@ -31,8 +31,16 @@
 <path d="M-9 235L47 220L91 248V268L-9 306Z"/>
 <rect x="134" y="189" width="26" height="61" rx="10"/>
 </g>
-<path fill="#ee3979" d="M72 198Q100 202 128 185L139 219Q123 222 126 248L86 262Q91 230 60 222Z"/>
-<path stroke="#ff8eae" fill="none" d="M77 216Q96 220 129 202M92 228Q117 217 108 245"/>
+<!-- Folded throw over the front of the chaise -->
+<g transform="translate(74 219) skewY(-19)" stroke-linejoin="round">
+<path fill="#ff93af" d="M0 0L-21-20Q-23-25-17-25H30L52 0Z"/>
+<path stroke="#ffddcd" stroke-width="4" d="M-13-14H39"/>
+<path fill="#dc557f" d="M0 0H52V33Q52 36 48 36H3Q0 36 0 33Z"/>
+<path stroke="#ffbfcb" stroke-width="3" d="M2 3H50"/>
+<path stroke="#ffe1c9" stroke-width="4" d="M1 23H51"/>
+<path stroke="#ffe1c9" stroke-dasharray="3 2" d="M1 30H51"/>
+<path stroke="#ffd1c3" stroke-width="3" stroke-linecap="round" d="M4 37v6m6-6v5m6-5v6m6-6v5m6-5v6m6-6v5m6-5v6m6-6v5"/>
+</g>
 <use href="#flower" transform="translate(91 177) scale(.71)" fill="#fff9e7"/>
 <use href="#flower" transform="translate(22 216) rotate(-16)" fill="#ff508d"/>
 </g>
