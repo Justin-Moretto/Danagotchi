@@ -96,4 +96,6 @@ fieldset button{margin:4px;padding:7px;background:white;font-size:15px}
 @keyframes float{to{translate:0 -30px;opacity:0}}
 @media(max-height:620px){header button,#gift{font-size:18px;padding:1px}}
 #dana.pet{z-index:1}
-@keyframes pat{to{rotate:-13deg}}
+@keyframes pat{from{rotate:-35deg}to{rotate:-50deg}}
+.loved #bellaHead{transform-origin:42px 54px;animation:nuzzle .45s ease-in-out infinite alternate}
+@keyframes nuzzle{to{translate:0 -3px;rotate:9deg}}
