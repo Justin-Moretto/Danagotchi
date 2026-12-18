@@ -1,5 +1,20 @@
 const dana = document.querySelector('#dana')
 const bubble = document.querySelector('#bubble')
+let bubbleTimer
+let lastSpeech = -Infinity
+let nextReminder = Date.now() + 60000
+
+function speak(line, reminder = false){
+  const now = Date.now()
+  if (document.hidden || document.querySelector('dialog[open]')) return
+  if (reminder && now < nextReminder) return
+  if (now - lastSpeech < 12000) return
+  lastSpeech = now
+  nextReminder = now + 90000
+  bubble.textContent = line
+  bubble.classList.add('visible')
+  bubbleTimer = setTimeout(()=>bubble.classList.remove('visible'), 2500)
+}
 const card = document.querySelector('dialog')
 const bars = [...document.querySelectorAll('progress')]
 let state = {values:[48,82,65], time:Date.now()}
@@ -11,7 +26,7 @@ function update(index = -1) {
   const minutes = Math.max(0, now - state.time) / 60000
   state.time = now
   state.values = state.values.map((value,i) => {
-    const remaining = Math.max(0,value - minutes / [3,6,5][i])
+    const remaining = Math.max(0,value - minutes * 1.25 / [3,6,5][i])
     bars[i].value = Math.min(100,remaining + (i === index ? 35 : 0))
     return bars[i].value
   })
@@ -25,14 +40,15 @@ function update(index = -1) {
       dana.style.left = parseFloat(getComputedStyle(dana).left) / dana.parentElement.clientWidth * 100 + "%"
       dana.className = "nap"
     }
-    bubble.textContent = "Zzz… 💤"
+    speak("Zzz… 💤", true)
     return
   }
   if (!busy) dana.classList.remove("nap")
   if (!busy) {
     const lowest = state.values.indexOf(Math.min(...state.values))
-    bubble.textContent = state.values[lowest] < 55 ?
-      ['Coffee would be cute.', 'Dance break?', 'Five more minutes…'][lowest] : 'Living my best life ♥'
+    if (state.values[lowest] < 35) {
+      speak(["Coffee would be cute.", "Dance break?", "Five more minutes…"][lowest], true)
+    }
   }
 }
 function react(animation, line, index) {
@@ -45,7 +61,9 @@ function react(animation, line, index) {
   const x = getComputedStyle(dana).left
   dana.style.left = parseFloat(x) / dana.parentElement.clientWidth * 100 + '%'
   dana.className = animation
-  bubble.textContent = line
+  clearTimeout(bubbleTimer)
+  bubble.classList.remove("visible")
+  if (line && Math.random() < 0.4) speak(line)
   update(index)
   timer = setTimeout(() => {
     busy = false

@@ -115,3 +115,5 @@ nav button.cooling::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:conic-gradient(transparent var(--sweep),rgba(59,59,59,.45) 0);
 }
+#bubble{visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;pointer-events:none}
+#bubble.visible{visibility:visible;opacity:1}

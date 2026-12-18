@@ -99,14 +99,14 @@ setInterval(()=>{
 bella.onclick = ()=>{
   const x = parseFloat(getComputedStyle(bella).left)/bella.parentElement.clientWidth * 100
   const left = x < 50
-  react('approach walk','Come here, Bella!',-1)
+  react('approach walk',null,-1)
   bella.style.left = left?'23%':'77%'
   dana.style.left = left?'42%':'58%'
   bella.className = left?'approach right':'approach'
   petTimer = setTimeout(()=>{
     dana.className = left?'pet flip':'pet'
     bella.classList.add('loved')
-    bubble.textContent='Good girl, Bella! ♥'
+    if (Math.random() < 0.4) speak('Good girl, Bella! ♥')
     update(1)
   },750)
 }
