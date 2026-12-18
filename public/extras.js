@@ -1,6 +1,22 @@
 const $ = selector => document.querySelector(selector)
 const key = new URLSearchParams(location.hash.slice(1)).get('card') || ''
 const headers = {'X-Card-Key':key}
+async function wishes(data){
+  const db = window.hostedCard
+  if(window.pagesMusic && (!db || !key)) throw Error("Card invitation required")
+  const endpoint = db ? db.url+'/rest/v1/dana_wishes'+(data?'':'?select=*&order=id.asc&limit=1000') : '/api/wishes'
+  const requestHeaders = {...headers}
+  if(db) Object.assign(requestHeaders,{apikey:db.publishable,Prefer:'return=representation'})
+  const request = {headers:requestHeaders}
+  if(data){
+    requestHeaders['Content-Type']='application/json'
+    Object.assign(request,{method:'POST',body:JSON.stringify(data)})
+  }
+  const response=await fetch(endpoint,request)
+  if(!response.ok) throw Error()
+  const result=await response.json()
+  return db && data ? result[0] : result
+}
 const cover = {message:'You get the first slice and the last word.\nLove you, little sis. ♥'}
 let pages = [cover], page = 0
 const error = $('#error')
@@ -25,12 +41,10 @@ $('#gift').onclick = async ()=>{
   showPage(0)
   $('#write').disabled = true
   try {
-    const res = await fetch('/api/wishes',{headers})
-    if(!res.ok) throw Error()
-    pages = [cover,...await res.json()]
+    pages = [cover,...await wishes()]
     showPage(0)
     $('#write').disabled = false
-  } catch { error.textContent='Couldn’t load notes. Reopen the original invitation link.' }
+  } catch { error.textContent=window.pagesMusic && !window.hostedCard ? 'Card signing opens soon.' : 'Couldn’t load notes. Reopen the original invitation link.' }
 }
 $('#prev').onclick = ()=>showPage(page-1)
 $('#next').onclick = ()=>showPage(page+1)
@@ -47,9 +61,7 @@ sign.onsubmit = async e=>{
   const button = $('#sign button:last-child')
   button.disabled = true
   try {
-    const res = await fetch('/api/wishes',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(data)})
-    if(!res.ok) throw Error()
-    pages.push(await res.json())
+    pages.push(await wishes(data))
     sign.reset()
     writing(false)
     showPage(pages.length-1)
@@ -62,31 +74,68 @@ const bella = $('#bella')
 const mirror = $('#mirror')
 const unlocks = $('#unlocks')
 mirror.innerHTML = dana.innerHTML.replace(/id="(.*?)"/g,'id="preview-$1"').replace('url(#shirt)','url(#preview-shirt)')
-if(state.look==="Soccer uniform") state.look="Jersey"
-if(state.look==="Fancy dress") state.look="Dress"
-const options = {hat:['None','Glasses','Cowboy hat','Santa hat'],look:['Casual','Jersey','Dress']}
-function equip(){
-  for(const id of ['hat','look']){
-    const choice = state[id] || (id==='hat'?'Glasses':'Casual')
-    dana.dataset[id] = mirror.dataset[id] = choice.split(' ')[0].toLowerCase()
-    document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===choice))
+const hints = {
+  Glasses:'Try Coffee, Dance or Nap.',
+  Jersey:'Equip any unlocked item.',
+  'Cowboy hat':'Dance to Texas or fill Caffeine.',
+  'Santa hat':'Dance to Drake.',
+  Dress:'Dance to Campagnola or Piano.',
+  Bella:'Fill all three meters at the same time.'
+}
+const options = {hat:['None','Glasses','Cowboy hat','Santa hat'],look:['Casual','Jersey','Dress'],pet:['None','Bella']}
+state.earned ||= []
+const available = item => !hints[item] || state.earned.includes(item)
+const hint = $('#hint')
+const reward = $('#reward')
+let rewardTimer
+function earn(item){
+  if(available(item)) return
+  state.earned.push(item)
+  equip()
+  const notice = item+' unlocked!'
+  if(unlocks.open) hint.textContent=notice
+  else {
+    reward.textContent = reward.hidden ? notice : reward.textContent+' · '+notice
+    reward.hidden=false
+    clearTimeout(rewardTimer)
+    rewardTimer=setTimeout(()=>reward.hidden=true,3000)
   }
-  bella.hidden = state.dog===false
-  $('#dog').setAttribute('aria-pressed',!bella.hidden)
-  $('#noPet').setAttribute('aria-pressed',bella.hidden)
+}
+function equip(){
+  for(const [id,choices] of Object.entries(options)){
+    const item=state[id]
+    const choice=choices.includes(item)&&available(item)?item:choices[0]
+    state[id]=choice
+    dana.dataset[id] = mirror.dataset[id] = choice.split(' ')[0].toLowerCase()
+    document.querySelectorAll('#'+id+' button').forEach(b=>{
+      b.setAttribute('aria-pressed',b.textContent===choice)
+      b.classList.toggle('locked',!available(b.textContent))
+    })
+  }
+  bella.hidden = state.pet!=='Bella'
   update()
 }
 for(const [id,choices] of Object.entries(options)){
   for(const choice of choices){
     const b = document.createElement('button')
     b.textContent = choice
-    b.onclick = ()=>{state[id]=choice; equip()}
+    b.onclick = ()=>{
+      if(!available(choice)){
+        hint.textContent=hints[choice]
+        return
+      }
+      hint.textContent=''
+      state[id]=choice
+      equip()
+      if(hints[choice]) earn('Jersey')
+    }
     $('#'+id).append(b)
   }
 }
-$('#noPet').onclick = ()=>{state.dog=false; equip()}
-$('#dog').onclick = ()=>{state.dog=true; equip()}
-$('#closet').onclick = ()=>unlocks.showModal()
+$('#closet').onclick = ()=>{
+  hint.textContent=state.earned.length<6?'Tap a lock for a hint.':''
+  unlocks.showModal()
+}
 $('#done').onclick = ()=>unlocks.close()
 equip()
 let petTimer, right = true
@@ -121,12 +170,21 @@ function stopMusic(){
 
 dance.disabled = true
 async function loadMusic(){
-  const res = await fetch('/api/music',{headers})
-  if(!res.ok) return
-  const files = await res.json()
+  const hosted=window.pagesMusic
+  const files=hosted || await fetch('/api/music',{headers}).then(r=>r.ok?r.json():[])
+  let secret
+  if(hosted){
+    if(!/^[0-9a-f]{64}$/.test(key)) return
+    const bytes=Uint8Array.from(key.match(/../g),s=>parseInt(s,16))
+    secret=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+  }
   await Promise.allSettled(files.map(async file=>{
-    const r = await fetch('/music/'+file,{headers})
-    if(r.ok) clips.push(URL.createObjectURL(await r.blob()))
+    const r = hosted ? await fetch('./'+file+'.bin') : await fetch('/music/'+file,{headers})
+    if(!r.ok) return
+    let bytes=await r.arrayBuffer()
+    if(hosted) bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},secret,bytes.slice(12))
+    const url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}))
+    clips.push({file,url})
   }))
 }
 loadMusic().catch(()=>{}).finally(()=>{dance.disabled=false})
@@ -137,13 +195,18 @@ function playDance(){
   clearTimeout(timer)
   const choices = clips.length>1 ? clips.filter(url=>url!==previous) : clips
   previous = choices[Math.floor(Math.random()*choices.length)]
-  const audio = playing = new Audio(previous)
+  const audio = playing = new Audio(previous.url)
   function finish(){
     if(playing!==audio) return
     stopMusic()
     busy=false
     dana.className=''
     update()
+  }
+  audio.onplaying=()=>{
+    if(playing!==audio) return
+    const item={texas:"Cowboy hat",drake:"Santa hat",campagnola:"Dress",piano:"Dress"}[previous.file.split(".")[0]]
+    if(item) earn(item)
   }
   audio.onended=finish
   audio.onerror=finish
@@ -171,6 +234,7 @@ actions.forEach((button,i)=>{
   button.onclick = ()=>{
     if(button.disabled) return
     cooldown(button,[2000,10000,5000][i])
+    earn("Glasses")
     if(i===1) return playDance()
     react(moves[i],i===0 && state.values[0]>90?'I can hear colors.':lines[i],i)
   }

@@ -65,6 +65,8 @@ function react(animation, line, index) {
   bubble.classList.remove("visible")
   if (line && Math.random() < 0.4) speak(line)
   update(index)
+  if (index===0 && state.values[0]===100) earn("Cowboy hat")
+  if (index>=0 && state.values.every(v=>Math.round(v)===100)) earn("Bella")
   timer = setTimeout(() => {
     busy = false
     dana.className = ''
