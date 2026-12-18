@@ -4,7 +4,7 @@ import {join} from 'node:path'
 const out=process.argv[2]
 const secret=Buffer.from(readFileSync('data/invite','utf8').trim(),'hex')
 const files=readdirSync('data').filter(name=>name.endsWith('.mp3'))
-if(files.length!==5) throw Error('Expected five clips')
+if(files.length!==9) throw Error('Expected five songs and four effects')
 cpSync('public',out,{recursive:true})
 for(const file of files){
   const iv=randomBytes(12)

@@ -20,7 +20,7 @@ Edit public/room.svg for scenery, public/index.html for the characters, public/g
 
 The static deployment uses the gh-pages branch, a Supabase project for shared notes, and encrypted audio. For an existing deployment preserve the original invite key and database. Keep data/invite (64 random hexadecimal characters) outside Git. The URL fragment is #card= followed by this key. The SQL policy checks the SHA-256 digest of the exact invitation string. Do not publish the invitation in Git. Anyone with the full link can sign, read and play audio.
 
-Run supabase.sql in the project SQL editor. Set window.hostedCard in public/config.js to an object with url and publishable (only the Supabase publishable key). With the five MP3s in data/ and the gh-pages worktree in ../work/pages, run these commands from main.
+Run supabase.sql in the project SQL editor. Set window.hostedCard in public/config.js to an object with url and publishable (only the Supabase publishable key). with the nine MP3s in data/ and the gh-pages worktree in ../work/pages, run these commands from main.
 
     node pages.mjs ../work/pages
     git -C ../work/pages add .
