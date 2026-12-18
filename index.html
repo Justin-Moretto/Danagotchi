@@ -1,1 +1,107 @@
-<title>Danagotchi</title>Danagotchi is getting ready…
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danagotchi</title>
+<link rel="stylesheet" href="style.css?v=2">
+<main>
+<header><h1>Danagotchi</h1><button id="gift" aria-label="Birthday card">💌<small>Card</small></button><button id="closet">🔓<small>Unlocks</small></button></header>
+<section>
+<label>Caffeine <span></span><progress max="100"></progress></label>
+<label>Happiness <span></span><progress max="100"></progress></label>
+<label>Energy <span></span><progress max="100"></progress></label>
+</section>
+<article aria-label="Dana’s apartment">
+<div id="bubble" role="status"></div>
+<div id="reward" role="status" hidden></div>
+<button id="dana" aria-label="Say hi to Dana">
+<svg viewBox="0 0 140 198" fill="#f4b692" stroke="#562f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="70" cy="188" rx="45" ry="7" fill="#ac624850" stroke="none"/>
+<defs><pattern id="shirt" patternUnits="userSpaceOnUse" width="12" height="9"><rect width="12" height="9" stroke="none" fill="#952837"/><path d="M0 2H12" stroke="#ffead9" stroke-width="1.6"/></pattern></defs>
+<g id="body">
+<path d="M61 30Q81 14 106 32" stroke="#ff969d" stroke-width="8"/>
+<g fill="#839bc6">
+<path class="leg" d="M41 141H70L66 181H40Z"/><path class="leg" d="M70 141H99L100 181H74Z"/>
+</g>
+<g fill="#fff6dd"><rect class="leg" x="33" y="174" width="33" height="14" rx="7"/><rect class="leg" x="74" y="174" width="33" height="14" rx="7"/></g>
+<circle cx="27" cy="144" r="8"/><circle cx="113" cy="144" r="8"/>
+<path id="top" fill="url(#shirt)" d="M48 99Q27 104 17 135L35 144L41 130L37 151Q70 158 103 151L99 130L105 144L123 135Q113 104 92 99Z"/>
+<g class="jersey"><path fill="#26395c" d="M39 146H101V164H73L70 155L67 164H39Z"/><text x="70" y="140" text-anchor="middle" fill="white" stroke="none" font-size="22" font-weight="bold">30</text></g>
+<g class="dress"><path fill="#147250" d="M42 132H98L119 169Q70 183 21 169Z"/><path stroke="#ffdf8c" stroke-width="6" d="M43 133H97"/><path stroke="none" fill="#fff4cf" d="M52 144l3 7 6 3-6 2-3 8-2-8-7-2 7-3ZM90 149l3 7 6 3-6 2-3 8-2-8-7-2 7-3Z"/></g>
+<g id="head">
+<path fill="#302129" d="M70 10C37 1 13 31 14 73Q14 101 6 132Q21 148 38 139Q42 121 40 89H100Q94 124 104 142Q122 147 135 132Q126 100 126 64C125 23 98 1 70 10Z"/>
+<path fill="#f4b692" d="M70 25Q38 28 31 61Q27 88 44 103Q70 125 96 103Q112 90 109 61Q102 28 70 25Z"/>
+<path fill="none" stroke="#533538" d="M37 60Q44 54 56 59M84 59Q96 54 103 60"/>
+<path class="cheeks" stroke="#ef8e80" stroke-width="7" d="M39 87h7M94 87h7"/>
+<g id="eyes" fill="#382327"><ellipse cx="49" cy="74" rx="4" ry="6"/><ellipse cx="91" cy="74" rx="4" ry="6"/>
+<path stroke="white" d="M48 71h.2M90 71h.2"/></g>
+<path fill="none" stroke="#c37765" stroke-width="2" d="M70 78l-3 7 5 1"/>
+<path d="M61 95Q70 101 79 95" fill="none" stroke="#9d4850"/>
+<g class="glasses" fill="#fff" fill-opacity=".08" stroke="#976034" stroke-width="2.7">
+<rect x="27" y="61" width="39" height="30" rx="14"/><rect x="74" y="61" width="39" height="30" rx="14"/>
+<path d="M66 71Q70 68 74 71M27 70l-6-2M113 70l6-2"/>
+<path stroke="#ffe4a2" stroke-width="1.6" d="M28 73Q29 59 54 62M75 73Q76 59 101 62"/>
+<path stroke="#fff" stroke-width="2" d="M34 73l5-6M81 73l5-6"/>
+</g>
+<path stroke="#51333a" stroke-width="4" fill="none" d="M62 17Q27 19 23 56M78 17Q109 20 115 52M19 96Q21 113 15 129M117 93Q114 110 122 132"/>
+<path stroke="#ab715b" stroke-width="1.4" d="M70 12V24"/>
+<g class="cowboy" fill="#c58447"><path d="M26 29L38-9Q41-19 70-9Q99-19 102-9L114 29Z"/><path stroke="#693933" stroke-width="10" d="M33 19H107"/><path d="M13 15Q70 37 127 15Q136 46 70 42Q4 46 13 15Z"/><circle cx="70" cy="19" r="8" fill="#ffc95b"/></g>
+<g class="santa" fill="#fff7e7"><path fill="#e34451" d="M25 30Q52-43 104-14Q126-2 127 27L103 9L115 30Z"/><rect x="20" y="19" width="100" height="20" rx="10"/><circle cx="126" cy="27" r="12"/></g>
+</g>
+<g id="petArm"><path d="M104 128L129 145" stroke="#562f36" stroke-width="17"/><path d="M104 128L129 145" stroke="#f4b692" stroke-width="12"/><circle cx="129" cy="145" r="9"/></g>
+<g id="cup" fill="#fff6db">
+<circle cx="90" cy="125" r="9"/><path d="M51 114H89Q90 143 70 143Q50 143 51 114"/><ellipse cx="70" cy="114" rx="19" ry="5" fill="#985534"/>
+<circle cx="51" cy="127" r="8" fill="#f4b692"/><circle cx="92" cy="127" r="8" fill="#f4b692"/>
+</g>
+</g></svg></button>
+<button id="bella" aria-label="Pet Bella">
+<svg viewBox="0 0 100 95" fill="#e9b77e" stroke="#603e32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="88" rx="42" ry="6" fill="#61393535" stroke="none"/>
+<path id="tail" d="M74 63Q86 55 84 47Q80 38 90 40Q98 40 95 49Q100 55 91 61Q89 69 75 69Z"/>
+<path d="M25 51Q42 38 62 45Q75 42 79 51Q89 54 85 64Q91 71 82 76Q85 86 74 86H33Q19 83 23 72Q15 64 25 51Z"/>
+<path fill="#ffe0af" d="M23 58Q14 69 22 74Q16 80 20 85Q21 92 35 88Q42 87 39 79Q45 83 51 78Q48 90 59 89Q72 91 70 81Q74 74 68 69Q74 59 63 54Z"/>
+<path fill="none" stroke="#c78c59" stroke-width="2" d="M28 70q4 5 8 0M49 68q4 6 8 0M73 55q6-2 6 5M26 87l1-3m6 4v-4m24 4v-4m6 4v-4"/>
+<g id="bellaHead" transform="rotate(-6 42 42)">
+<path fill="#d89960" d="M25 15Q9 13 8 27Q0 32 5 40Q0 49 9 52Q12 60 24 53L60 51Q72 60 77 52Q88 50 82 40Q87 31 79 27Q76 14 61 15Z"/>
+<path stroke="#f3c88d" stroke-width="3" fill="none" d="M13 28Q8 34 12 36M11 42q-2 4 2 5M72 26q6 4 3 9M77 42q1 5-4 5"/>
+<path fill="#ffdfad" d="M15 34Q10 28 17 23Q14 15 24 14Q26 6 35 9Q42 0 48 8Q58 3 61 12Q72 10 70 20Q78 23 71 32Q76 38 70 44Q74 54 65 56Q61 65 54 62Q43 72 32 63Q22 66 20 56Q11 54 15 46Q9 40 15 34Z"/>
+<path fill="#fff0cd" stroke="none" d="M42 34Q22 31 20 52Q22 48 24 48Q24 60 33 59Q42 70 53 60Q63 61 65 47L62 49Q60 34 42 34"/>
+<path stroke="#da9d66" fill="none" d="M20 30Q24 20 34 22M52 21Q62 19 66 28M30 15Q38 14 41 23Q45 14 54 15"/>
+<g fill="#302024" stroke="none">
+<ellipse cx="28" cy="34" rx="5.4" ry="6.3"/><ellipse cx="57" cy="34" rx="5.4" ry="6.3"/>
+<g fill="white"><circle cx="26" cy="32" r="1.9"/><circle cx="55" cy="32" r="1.9"/></g>
+</g>
+<path fill="#362328" d="M34 51Q42 54 51 51Q50 61 42 61Q35 60 34 51Z"/>
+<path fill="#fc8492" stroke="none" d="M37 56Q42 53 48 56Q42 64 37 56"/>
+<path fill="#402a29" stroke="#302128" d="M34 43C34 37 51 37 51 43Q50 49 42 50Q35 49 34 43Z"/>
+<path stroke="#a57867" d="M38 42q3-2 7-1"/>
+</g>
+</svg></button>
+</article>
+<nav><button>☕<b>Coffee</b></button><button>🎧<b>Dance</b></button><button>🌙<b>Nap</b></button></nav>
+</main>
+<dialog id="card" aria-label="Birthday card">
+<button class="close" aria-label="Close card">×</button>
+<div>💌</div><h2>Happy birthday, Dana!</h2>
+<section id="reader">
+<div id="page" aria-live="polite"><p></p><strong></strong></div>
+<footer><button id="prev" aria-label="Previous page">‹</button><span></span><button id="next" aria-label="Next page">›</button></footer>
+<button id="write">Sign the card</button>
+<button id="wish">Make a wish</button>
+</section>
+<form id="sign" hidden>
+<label>Your name<input name="name" maxlength="40" required autocomplete="given-name"></label>
+<label>Your message<textarea name="message" maxlength="300" required rows="4" placeholder="Happy birthday, Dana!"></textarea></label>
+<p>Everyone with the card link can read your note.</p>
+<button type="button" id="cancel">Back</button> <button>Save message</button>
+</form><p role="alert" id="error"></p>
+</dialog>
+<dialog id="unlocks" aria-label="Unlocks">
+<button class="close" aria-label="Close unlocks">×</button>
+<h2>Unlocks</h2><div id="mirror"></div>
+<fieldset id="hat"><legend>Accessory</legend></fieldset>
+<fieldset id="look"><legend>Outfit</legend></fieldset>
+<fieldset id="pet"><legend>Pet</legend></fieldset>
+<p id="hint" role="status"></p>
+<button id="done">Done</button>
+</dialog>
+<script src="config.js"></script><script src="game.js"></script><script src="extras.js"></script></html>
