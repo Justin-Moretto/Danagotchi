@@ -29,9 +29,9 @@ svg{display:block;overflow:visible}
 .walk #body{animation-duration:.16s}
 #cup{display:none}
 .sip #cup{display:block;animation:sip .8s infinite alternate}
-.nap #eyes{animation:none;transform:scaleY(.13)}
+.dance #eyes,.nap #eyes{animation:none;transform:scaleY(.13)}
 .nap #head{rotate:12deg;translate:0 5px}
-.dance #body{animation:dance .33s infinite alternate}
+.dance #body{animation:dance .22s infinite alternate}
 @keyframes bob{to{translate:0 -3px}}
 @keyframes blink{95%,100%{scale:1}97%{scale:1 .1}}
 @keyframes step{to{translate:0 -8px;rotate:10deg}}
