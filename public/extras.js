@@ -17,17 +17,17 @@ async function wishes(data){
   const result=await response.json()
   return db && data ? result[0] : result
 }
-const cover = {message:'You get the first slice and the last word.\nLove you, little sis. ♥'}
-let pages = [cover], page = 0
+let pages = [], page = 0
 const error = $('#error')
 const sign = $('#sign')
 function showPage(n){
   page = n
-  $('#page p').textContent = pages[n].message
-  $('#page strong').textContent = n ? '— '+pages[n].name : ''
+  $("footer").hidden=pages.length<2
+  $('#page p').textContent = pages[n]?.message ?? "Be the first to sign Dana’s card!"
+  $('#page strong').textContent = pages[n] ? '— '+pages[n].name : ''
   $('footer span').textContent = (n+1)+' / '+pages.length
   $('#prev').disabled = !n
-  $('#next').disabled = n===pages.length-1
+  $('#next').disabled = n>=pages.length-1
   $('#page').animate([{transform:'rotateY(-30deg)',opacity:.4}, {transform:'none',opacity:1}],200)
 }
 function writing(active){
@@ -38,13 +38,15 @@ function writing(active){
 $('#gift').onclick = async ()=>{
   writing(false)
   card.showModal()
-  showPage(0)
+  $("#page p").textContent="Loading…"
+  $("#page strong").textContent=""
+  $("footer").hidden=true
   $('#write').disabled = true
   try {
-    pages = [cover,...await wishes()]
+    pages = await wishes()
     showPage(0)
     $('#write').disabled = false
-  } catch { error.textContent=window.pagesMusic && !window.hostedCard ? 'Card signing opens soon.' : 'Couldn’t load notes. Reopen the original invitation link.' }
+  } catch { $("#page p").textContent=""; error.textContent=window.pagesMusic && !window.hostedCard ? 'Card signing opens soon.' : 'Couldn’t load notes. Reopen the original invitation link.' }
 }
 $('#prev').onclick = ()=>showPage(page-1)
 $('#next').onclick = ()=>showPage(page+1)
