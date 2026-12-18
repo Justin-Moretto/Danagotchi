@@ -73,7 +73,7 @@ function equip(){
   }
   bella.hidden = state.dog===false
   $('#dog').setAttribute('aria-pressed',!bella.hidden)
-  $('#dog').textContent = bella.hidden?'🐶 Bella off':'🐶 Bella on'
+  $('#noPet').setAttribute('aria-pressed',bella.hidden)
   update()
 }
 for(const [id,choices] of Object.entries(options)){
@@ -84,7 +84,8 @@ for(const [id,choices] of Object.entries(options)){
     $('#'+id).append(b)
   }
 }
-$('#dog').onclick = ()=>{state.dog=bella.hidden; equip()}
+$('#noPet').onclick = ()=>{state.dog=false; equip()}
+$('#dog').onclick = ()=>{state.dog=true; equip()}
 $('#closet').onclick = ()=>unlocks.showModal()
 $('#done').onclick = ()=>unlocks.close()
 equip()

@@ -76,7 +76,15 @@ fieldset{border:none;padding:4px;margin:8px 0 14px}
 fieldset button{margin:4px;padding:7px;background:white;font-size:15px}
 [aria-pressed=true]{background:#ffacce}
 [aria-pressed=false]{background:white}
-#done{background:#a7e4c8}
+#done{display:block;margin:22px auto 4px;width:65%;background:#a7e4c8}
+#pet button{min-width:76px}
+@media(max-height:750px){
+  #unlocks{padding:10px}
+  #unlocks fieldset{margin:4px 0;padding:0}
+  #unlocks fieldset button{margin:3px;font-size:14px}
+  #unlocks #mirror svg{height:clamp(78px,calc(90svh - 426px),160px);margin-top:12px}
+  #done{margin-top:15px}
+}
 #mirror svg{height:min(25svh,180px);margin:22px auto 0}
 #preview-cup,#preview-petArm,#petArm,.santa,.cowboy,.glasses,.dress,.jersey{display:none}
 [data-hat=glasses] .glasses,[data-hat=santa] .santa,[data-hat=cowboy] .cowboy,[data-look=jersey] .jersey,[data-look=dress] .dress,.pet #petArm{display:block}
