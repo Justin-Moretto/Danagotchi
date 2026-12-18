@@ -32,6 +32,7 @@ function update(index = -1) {
     return bars[i].value
   })
   try { localStorage.dana1 = JSON.stringify(state) } catch {}
+  if (state.values.every(v=>v===0) || state.values.every(v=>Math.round(v)===100)) earn("Bella")
   if (index === 1 && state.values[1] === 100) {
     clearTimeout(blushTimer)
     document.body.classList.add("rosy")
@@ -71,7 +72,6 @@ function react(animation, line, index, duration = 3000) {
   if (line && Math.random() < 0.4) speak(line)
   update(index)
   if (index===0 && state.values[0]===100) earn("Cowboy hat")
-  if (index>=0 && state.values.every(v=>Math.round(v)===100)) earn("Bella")
   timer = setTimeout(() => {
     busy = false
     dana.className = ''
@@ -87,6 +87,5 @@ setInterval(() => {
   dana.style.left = [28,68,50,72,32,50][position++ % 6] + '%'
   stopWalk = setTimeout(() => dana.className = '',2000)
 },6000)
-update()
 setInterval(update,15000)
 document.addEventListener('visibilitychange', () => update())
