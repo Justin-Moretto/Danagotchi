@@ -62,7 +62,9 @@ const bella = $('#bella')
 const mirror = $('#mirror')
 const unlocks = $('#unlocks')
 mirror.innerHTML = dana.innerHTML.replace(/id="(.*?)"/g,'id="preview-$1"').replace('url(#shirt)','url(#preview-shirt)')
-const options = {hat:['None','Glasses','Cowboy hat','Santa hat'],look:['Casual','Soccer uniform','Fancy dress']}
+if(state.look==="Soccer uniform") state.look="Jersey"
+if(state.look==="Fancy dress") state.look="Dress"
+const options = {hat:['None','Glasses','Cowboy hat','Santa hat'],look:['Casual','Jersey','Dress']}
 function equip(){
   for(const id of ['hat','look']){
     const choice = state[id] || (id==='hat'?'Glasses':'Casual')

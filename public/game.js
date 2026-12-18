@@ -16,6 +16,19 @@ function update(index = -1) {
     return bars[i].value
   })
   try { localStorage.dana1 = JSON.stringify(state) } catch {}
+  document.body.classList.toggle("rosy", Math.round(state.values[1]) === 100)
+  const sleeping = !busy && state.values[0] <= 20 && state.values[2] <= 20
+  dana.toggleAttribute("data-sleeping", sleeping)
+  if (sleeping) {
+    if (!dana.classList.contains("nap")) {
+      clearTimeout(stopWalk)
+      dana.style.left = parseFloat(getComputedStyle(dana).left) / dana.parentElement.clientWidth * 100 + "%"
+      dana.className = "nap"
+    }
+    bubble.textContent = "Zzz… 💤"
+    return
+  }
+  if (!busy) dana.classList.remove("nap")
   if (!busy) {
     const lowest = state.values.indexOf(Math.min(...state.values))
     bubble.textContent = state.values[lowest] < 55 ?
@@ -48,7 +61,7 @@ document.querySelectorAll('nav button').forEach((button,i) => {
 })
 dana.onclick = () => react('dance','Hey, you! ♥',1)
 setInterval(() => {
-  if (busy || document.querySelector("dialog[open]") || document.hidden) return
+  if (busy || dana.hasAttribute("data-sleeping") || document.querySelector("dialog[open]") || document.hidden) return
   dana.className = 'walk'
   dana.style.left = [28,68,50,72,32,50][position++ % 6] + '%'
   stopWalk = setTimeout(() => dana.className = '',2000)

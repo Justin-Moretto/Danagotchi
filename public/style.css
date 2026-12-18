@@ -78,12 +78,12 @@ fieldset button{margin:4px;padding:7px;background:white;font-size:15px}
 [aria-pressed=false]{background:white}
 #done{background:#a7e4c8}
 #mirror svg{height:min(25svh,180px);margin:22px auto 0}
-#preview-cup,#preview-petArm,#petArm,.santa,.cowboy,.glasses,.dress,.soccer{display:none}
-[data-hat=glasses] .glasses,[data-hat=santa] .santa,[data-hat=cowboy] .cowboy,[data-look=soccer] .soccer,[data-look=fancy] .dress,.pet #petArm{display:block}
-[data-look=soccer] :is(#top,#preview-top){fill:#248aa4}
-[data-look=fancy] :is(#top,#preview-top){fill:#ae58bd}
-[data-look=fancy] path.leg{fill:#f4b692}
-[data-look=soccer] path.leg{fill:white}
+#preview-cup,#preview-petArm,#petArm,.santa,.cowboy,.glasses,.dress,.jersey{display:none}
+[data-hat=glasses] .glasses,[data-hat=santa] .santa,[data-hat=cowboy] .cowboy,[data-look=jersey] .jersey,[data-look=dress] .dress,.pet #petArm{display:block}
+[data-look=jersey] :is(#top,#preview-top){fill:#263e91}
+[data-look=dress] :is(#top,#preview-top){fill:#147250}
+[data-look=dress] path.leg{fill:#f4b692}
+[data-look=jersey] path.leg{fill:white}
 #bella{position:absolute;bottom:6%;left:81%;width:21%;padding:0;box-shadow:none;background:none;border:none;transform:translateX(-50%);transition:left 2.7s linear}
 .right svg,.flip svg{scale:-1 1}
 #tail{transform-origin:70px 65px;animation:wag .24s infinite alternate}
@@ -99,3 +99,5 @@ fieldset button{margin:4px;padding:7px;background:white;font-size:15px}
 @keyframes pat{from{rotate:-35deg}to{rotate:-50deg}}
 .loved #bellaHead{transform-origin:42px 54px;animation:nuzzle .45s ease-in-out infinite alternate}
 @keyframes nuzzle{to{translate:0 -3px;rotate:9deg}}
+body.rosy .cheeks{stroke:#ff557b;stroke-width:10;translate:0 5px}
+#dana[data-sleeping] #body{animation-duration:2.5s}
