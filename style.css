@@ -107,6 +107,7 @@ fieldset button{margin:4px;padding:7px;background:white;font-size:15px}
 @keyframes pat{from{rotate:-35deg}to{rotate:-50deg}}
 .loved #bellaHead{transform-origin:42px 54px;animation:nuzzle .45s ease-in-out infinite alternate}
 @keyframes nuzzle{to{translate:0 -3px;rotate:9deg}}
+.cheeks{transition:stroke .35s,stroke-width .35s,translate .35s}
 body.rosy .cheeks{stroke:#ff557b;stroke-width:10;translate:0 5px}
 #dana[data-sleeping] #body{animation-duration:2.5s}
 nav button{position:relative;overflow:hidden}
