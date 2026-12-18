@@ -80,7 +80,7 @@ const hints = {
   'Cowboy hat':'Dance to Texas or fill Caffeine.',
   'Santa hat':'Dance to Drake.',
   Dress:'Dance to Campagnola or Piano.',
-  Bella:'Fill all three meters at the same time.'
+  Bella:'Fill all three meters or let all three run empty.'
 }
 const options = {hat:['None','Glasses','Cowboy hat','Santa hat'],look:['Casual','Jersey','Dress'],pet:['None','Bella']}
 state.earned ||= []
@@ -93,13 +93,14 @@ function earn(item){
   state.earned.push(item)
   equip()
   const notice = item+' unlocked!'
-  if(unlocks.open) hint.textContent=notice
-  else {
-    reward.textContent = reward.hidden ? notice : reward.textContent+' · '+notice
-    reward.hidden=false
-    clearTimeout(rewardTimer)
-    rewardTimer=setTimeout(()=>reward.hidden=true,3000)
+  const popup = unlocks.open ? $("#menuReward") : reward
+  clearTimeout(rewardTimer)
+  for (const other of [reward,$("#menuReward")]) {
+    if (other !== popup) other.hidden=true
   }
+  popup.textContent = popup.hidden ? notice : popup.textContent+" · "+notice
+  popup.hidden=false
+  rewardTimer=setTimeout(()=>popup.hidden=true,3000)
 }
 function equip(){
   for(const [id,choices] of Object.entries(options)){
