@@ -124,3 +124,4 @@ nav button.cooling::after{
 #menuReward,#reward{position:absolute;top:26%;left:50%;transform:translateX(-50%);background:#fff1b4;border:2px solid;border-radius:16px;padding:7px 12px;width:max-content;max-width:96%;text-align:center;z-index:2;pointer-events:none}
 @media(max-height:700px){#unlocks #mirror svg{height:75px}#hint{margin:4px 0}#done{margin-top:9px}}
 #menuReward{top:14px;font-size:16px;box-shadow:0 3px #593442}
+#page{margin-bottom:14px}
