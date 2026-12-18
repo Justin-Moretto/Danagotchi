@@ -67,7 +67,7 @@ dialog button{min-height:42px;font-size:16px}
 footer{display:flex;justify-content:space-between;align-items:center;margin:12px 0 18px}
 footer button{font-size:28px;padding:0;width:48px;background:#ffdfad}
 button:disabled{opacity:.4;cursor:default}
-#wish,#cancel{background:#ffe5ba}
+#cancel{background:#ffe5ba}
 #sign label{display:block;text-align:left;font-size:17px}
 input,textarea{display:block;width:100%;font:17px sans-serif;padding:10px;border:2px solid;border-radius:12px;color:inherit;margin:6px auto 15px}
 #error:empty{display:none}

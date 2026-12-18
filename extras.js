@@ -52,7 +52,6 @@ $('#prev').onclick = ()=>showPage(page-1)
 $('#next').onclick = ()=>showPage(page+1)
 $('#write').onclick = ()=>writing(true)
 $('#cancel').onclick = ()=>writing(false)
-$('#wish').onclick = ()=>{card.close(); react('dance','Birthday wishes! ✨',1)}
 sign.onsubmit = async e=>{
   e.preventDefault()
   const data = Object.fromEntries(new FormData(sign))
