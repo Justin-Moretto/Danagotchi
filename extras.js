@@ -165,14 +165,15 @@ bella.onclick = ()=>{
 }
 
 const actions = [...document.querySelectorAll('nav button')]
-const dance = actions[1]
 let playing, clips = [], previous
 function stopMusic(){
   if(playing) playing.pause()
   playing = null
 }
 
-dance.disabled = true
+const coffeeSounds = [], sleepSounds = []
+let lastCoffee
+actions.forEach(button=>button.disabled=true)
 async function loadMusic(){
   const hosted=window.pagesMusic
   const files=hosted || await fetch('/api/music',{headers}).then(r=>r.ok?r.json():[])
@@ -188,10 +189,11 @@ async function loadMusic(){
     let bytes=await r.arrayBuffer()
     if(hosted) bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},secret,bytes.slice(12))
     const url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}))
-    clips.push({file,url})
+    const pool = file.startsWith("coffee") ? coffeeSounds : file==="sleepsfx.mp3" ? sleepSounds : clips
+    pool.push({file,url})
   }))
 }
-loadMusic().catch(()=>{}).finally(()=>{dance.disabled=false})
+loadMusic().catch(()=>{}).finally(()=>actions.forEach(button=>button.disabled=false))
 
 function playDance(){
   react('dance',lines[1],1)
@@ -217,6 +219,17 @@ function playDance(){
   audio.play().catch(finish)
 }
 
+function playEffect(isCoffee){
+  const pool = isCoffee ? coffeeSounds : sleepSounds
+  if(!pool.length) return
+  const choices = isCoffee && pool.length>1 ? pool.filter(c=>c!==lastCoffee) : pool
+  const clip = choices[Math.floor(Math.random()*choices.length)]
+  if(isCoffee) lastCoffee=clip
+  const audio = playing = new Audio(clip.url)
+  const release = ()=>{ if(playing===audio) playing=null }
+  audio.onended=release
+  audio.play().catch(release)
+}
 function cooldown(button, duration){
   const start = performance.now()
   button.disabled = true
@@ -241,5 +254,6 @@ actions.forEach((button,i)=>{
     earn("Glasses")
     if(i===1) return playDance()
     react(moves[i],i===0 && state.values[0]>90?'I can hear colors.':lines[i],i)
+    playEffect(i===0)
   }
 })
